@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Premier League Central - Official Football Blog</title>
+    <meta name="description" content="Your ultimate source for Premier League news, analysis, and insights">
+    <meta name="keywords" content="Premier League, football, soccer, news, blog, analysis">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <span>⚽</span> Premier League Central
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('blog')">News</a></li>
+                <li><a href="#" onclick="showPage('categories')">Categories</a></li>
+                <li><a href="#" onclick="showPage('faq')">FAQ</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('admin')">Admin</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="floating-elements">
+            <div class="floating-ball"></div>
+            <div class="floating-ball"></div>
+            <div class="floating-ball"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Premier League Central</h1>
+            <p class="hero-subtitle">Your Ultimate Destination for Premier League News, Analysis & Live Updates</p>
+            <div class="hero-cta">
+                <button class="cta-btn" onclick="showPage('blog')">Latest News</button>
+                <button class="cta-btn secondary" onclick="showPage('faq')">Subscribe Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Container -->
+    <div class="search-container" id="searchContainer">
+        <div class="search-wrapper">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Search for news, teams, players..."
+                    id="searchInput" onkeyup="handleSearch()">
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content with Sidebar Layout -->
+    <main>
+        <!-- Homepage -->
+        <div id="home" class="page-view active">
+            <div class="main-layout">
+                <div class="content-area">
+                    <!-- Featured Stories Section -->
+                    <section class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">Featured Stories</h2>
+                        </div>
+                        <div class="featured-grid" id="featuredGrid"></div>
+                    </section>
+
+                    <!-- Latest News Section -->
+                    <section class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">Latest News</h2>
+                            <button class="btn" onclick="showPage('blog')">View All News</button>
+                        </div>
+                        <div class="news-grid" id="latestNews"></div>
+                    </section>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- Top Scorers -->
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">🥅 Top Scorers</h3>
+                        <ul class="stats-list" id="topScorers"></ul>
+                    </div>
+
+                    <!-- Top Assists -->
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">🎯 Top Assists</h3>
+                        <ul class="stats-list" id="topAssists"></ul>
+                    </div>
+
+                    <!-- League Table -->
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">🏆 League Table</h3>
+                        <ul class="stats-list" id="leagueTable"></ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Blog/News Page -->
+        <div id="blog" class="page-view">
+            <div class="main-layout">
+                <div class="content-area">
+                    <section class="section">
+                        <h1 class="section-title">All News</h1>
+                        <div class="categories-filter" id="categoriesFilter"></div>
+                        <div class="news-grid" id="blogGrid"></div>
+                    </section>
+                </div>
+
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">🥅 Top Scorers</h3>
+                        <ul class="stats-list" id="topScorers2"></ul>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">🎯 Top Assists</h3>
+                        <ul class="stats-list" id="topAssists2"></ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Individual Post Page -->
+        <div id="post" class="page-view">
+            <div class="post-layout">
+                <div class="post-main">
+                    <div id="postContent"></div>
+                </div>
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">📰 Related Posts</h3>
+                        <div id="relatedPosts"></div>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">🏆 League Table</h3>
+                        <ul class="stats-list" id="leagueTable2"></ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- FAQ Page -->
+        <div id="faq" class="page-view">
+            <div class="faq-section">
+                <div class="faq-container">
+                    <div class="faq-header">
+                        <h1 class="faq-title">Frequently Asked Questions</h1>
+                        <p class="faq-subtitle">Get answers to common questions about Premier League Central</p>
+                    </div>
+
+                    <div class="faq-grid">
+                        <div class="faq-list" id="faqList"></div>
+
+                        <div class="subscription-card">
+                            <h3 class="subscription-title">📧 Stay Updated</h3>
+                            <p>Subscribe to our newsletter for exclusive content, breaking news, and weekly analysis
+                                delivered straight to your inbox.</p>
+
+                            <form class="subscription-form" id="subscriptionForm">
+                                <input type="email" class="email-input" placeholder="Enter your email address"
+                                    id="emailSubscription" required>
+                                <button type="submit" class="subscribe-btn">Subscribe Now</button>
+                            </form>
+
+                            <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.8;">
+                                ✅ Weekly newsletters<br>
+                                ✅ Breaking news alerts<br>
+                                ✅ Exclusive interviews<br>
+                                ✅ Unsubscribe anytime
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Page -->
+        <div id="categories" class="page-view">
+            <div class="main-layout">
+                <div class="content-area">
+                    <section class="section">
+                        <h1 class="section-title">Browse Categories</h1>
+                        <div class="featured-grid" id="categoriesGrid"></div>
+                    </section>
+                </div>
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">📊 Category Stats</h3>
+                        <ul class="stats-list" id="categoryStats"></ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page-view">
+            <div class="main-layout">
+                <div class="content-area">
+                    <section class="section">
+                        <h1 class="section-title">About Premier League Central</h1>
+                        <div class="featured-card">
+                            <div class="card-content" style="padding: 3rem;">
+                                <h3 class="card-title">Welcome to Premier League Central</h3>
+                                <p class="card-excerpt" style="font-size: 1.1rem; margin-bottom: 2rem;">Your ultimate
+                                    destination for the latest news, analysis, and insights from the world's most
+                                    exciting football league.</p>
+
+                                <p style="margin-bottom: 1.5rem; color: var(--text-primary);">Our team of passionate
+                                    football journalists and analysts bring you comprehensive coverage of all 20 Premier
+                                    League clubs, from transfer news and match reports to tactical analysis and player
+                                    profiles.</p>
+
+                                <p style="margin-bottom: 2rem; color: var(--text-primary);">Founded by football
+                                    enthusiasts, for football enthusiasts, we're committed to delivering accurate,
+                                    timely, and engaging content that keeps you connected to the beautiful game.</p>
+
+                                <h4 style="color: var(--primary-color); margin-bottom: 1rem; font-size: 1.3rem;">What We
+                                    Cover:</h4>
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                                    <div style="padding: 1rem; background: var(--bg-secondary); border-radius: 10px;">
+                                        <strong>⚽ Match Reports</strong><br>
+                                        <small>Detailed analysis of every game</small>
+                                    </div>
+                                    <div style="padding: 1rem; background: var(--bg-secondary); border-radius: 10px;">
+                                        <strong>🔄 Transfer News</strong><br>
+                                        <small>Latest signings and rumors</small>
+                                    </div>
+                                    <div style="padding: 1rem; background: var(--bg-secondary); border-radius: 10px;">
+                                        <strong>⭐ Player Profiles</strong><br>
+                                        <small>In-depth player analysis</small>
+                                    </div>
+                                    <div style="padding: 1rem; background: var(--bg-secondary); border-radius: 10px;">
+                                        <strong>🎯 Tactical Analysis</strong><br>
+                                        <small>Strategic breakdowns</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">👥 Our Team</h3>
+                        <div style="text-align: center;">
+                            <div style="margin-bottom: 1rem;">
+                                <div
+                                    style="width: 60px; height: 60px; background: var(--gradient-primary); border-radius: 50%; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                    JS</div>
+                                <strong>John Smith</strong><br>
+                                <small>Chief Editor</small>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin" class="page-view">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <div>
+                        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Admin Dashboard</h1>
+                        <p style="opacity: 0.9;">Manage your Premier League Central content</p>
+                    </div>
+                    <button class="cta-btn" onclick="showAddPostForm()">+ Add New Post</button>
+                </div>
+
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalPosts">12</div>
+                        <div class="stat-label">Total Posts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalComments">48</div>
+                        <div class="stat-label">Total Comments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalViews">1,247</div>
+                        <div class="stat-label">Total Views</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="subscribers">324</div>
+                        <div class="stat-label">Email Subscribers</div>
+                    </div>
+                </div>
+
+                <!-- Add/Edit Post Form -->
+                <div id="adminForm" class="admin-form hidden">
+                    <h3 id="formTitle" style="font-size: 1.8rem; margin-bottom: 2rem; color: var(--primary-color);">Add
+                        New Post</h3>
+                    <form id="postForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Title</label>
+                                <input type="text" class="form-input" id="postTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Category</label>
+                                <select class="form-input" id="postCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Match Reports">Match Reports</option>
+                                    <option value="Transfer News">Transfer News</option>
+                                    <option value="Player Analysis">Player Analysis</option>
+                                    <option value="Tactical Analysis">Tactical Analysis</option>
+                                    <option value="League News">League News</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Author</label>
+                                <input type="text" class="form-input" id="postAuthor" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Reading Time (minutes)</label>
+                                <input type="number" class="form-input" id="postReadTime" min="1" max="30" value="5">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Excerpt</label>
+                            <textarea class="form-textarea" id="postExcerpt"
+                                placeholder="Brief description of the post..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Content</label>
+                            <textarea class="form-textarea" id="postContent" placeholder="Full post content..."
+                                rows="10" required></textarea>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn">Save Post</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddPostForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Posts Management Table -->
+                <div class="posts-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Author</th>
+                                <th>Date</th>
+                                <th>Views</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="postsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
