@@ -1,2 +1,1 @@
-# football-bl
-This is my first website i created. This is a blog that involves the use of simple javascript ,html and css knowledge i have learnt
+I'm excited to share my first complete website project—a football blog built with HTML, CSS, and JavaScript. This was an amazing journey in learning web development fundamentals, and I've now officially published it on my GitHub.
